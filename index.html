@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head> 
+    <meta charset="UTF-8"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <meta name="format-detection" content="telephone=no"> 
+    <title>Sienna's Baby Sprinkle</title> 
+    <link rel="stylesheet" href="style.css"> 
+    <!-- Google Fonts: Cormorant Garamond --> 
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet"> 
+    <link rel="icon" type="image/png" href="/assets/limones_top.webp"> 
+</head>
+<body>
+
+    <!-- DECORACIONES CIAO BAMBINA (Nombres de placeholders para tus PNGs) -->
+    <img class="deco deco-flor-top"      src="assets/limones_top.webp"  alt="">
+    <img class="deco deco-mono-left"     src="assets/mono_coquette.webp"     alt="">
+    <img class="deco deco-limon-scallop" src="assets/peach_ranunculus.webp"    alt="">
+    <img class="deco deco-spritz-pink"   src="assets/aperol_spritz.webp"     alt="">
+
+    <main class="container fade-in">
+
+        <!-- HERO -->
+        <header class="hero">
+            <p class="pre-title script-heading">Ciao Bambina</p>
+            <h1 class="main-title">Sienna's</h1>
+            <h2 class="sub-title">Baby Sprinkle</h2>
+            <p class="theme-subtitle">A Little Spritz for Sienna</p>
+        </header>
+
+        <!-- COUNTDOWN -->
+        <section class="countdown-section">
+            <p class="countdown-label">FALTAN</p>
+            <div id="countdown" class="countdown-container">
+                <div class="countdown-item"><span id="days">00</span><small>Días</small></div>
+                <div class="countdown-item"><span id="hours">00</span><small>Hrs</small></div>
+                <div class="countdown-item"><span id="minutes">00</span><small>Min</small></div>
+                <div class="countdown-item"><span id="seconds">00</span><small>Seg</small></div>
+            </div>
+        </section>
+
+        <!-- INFO -->
+        <section class="event-info">
+            <p class="info-line info-date">Domingo · 2 de agosto</p>
+            <p class="info-line info-time">10:00 am</p>
+            <p class="info-line info-place">Almanara La Cacho</p>
+            <p class="info-line info-address" style="font-size: 0.8em; margin-top: 5px; font-family: 'Cormorant Garamond', serif;">Tijuana, B.C.</p>
+            <a href="https://maps.app.goo.gl/EsGqopic6BC9qA8t9" class="btn-ghost" target="_blank">Ver en Google Maps</a>
+        </section>
+
+        <!-- DRESS CODE -->
+        <section class="dress-code-section">
+            <h3 class="section-title script-heading">Dress Code</h3>
+            <p class="info-line dc">Colores cálidos de verano</p>
+            <div class="color-palette">
+                <!-- Colores exactos del moodboard -->
+                <div class="color-circle" style="background-color: #FFF3C2;"></div>
+                <div class="color-circle" style="background-color: #FFD699;"></div>
+                <div class="color-circle" style="background-color: #F99999;"></div>
+                <div class="color-circle" style="background-color: #F0E0D9;"></div>
+            </div>
+        </section>
+
+        <!-- MESA DE REGALOS -->
+        <section class="gifts-section">
+            <h3 class="section-title script-heading">Regalo</h3>
+            <p class="instruction-text">
+                Su presencia es el detalle más especial. Si desean tener una atención con Sienna, agradeceremos que sea en formato de sobre.
+            </p>
+        </section>
+
+        <!-- RSVP FORMULARIO -->
+        <section class="rsvp-simple">
+            <div class="rsvp-box">
+                <h2 class="script-heading">Rsvp</h2>
+                <p class="instruction-text" id="rsvp-instruction">Confirma tu asistencia</p>
+                
+                <form id="rsvp-form" class="custom-form">
+                    <div class="input-group">
+                        <input type="text" id="guest-name" class="form-input" placeholder="Nombre completo" required>
+                    </div>
+                    
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="attendance" value="yes" required>
+                            <span class="custom-radio"></span>
+                            Sí asistiré
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="attendance" value="no">
+                            <span class="custom-radio"></span>
+                            No podré asistir
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn-rsvp" id="btn-confirm">
+                        Enviar confirmación
+                    </button>
+                </form>
+                
+                <div id="rsvp-success" class="hidden-message" style="display: none;">
+                    <p class="success-text script-heading" style="font-size: 2.5rem; margin-bottom: 0.5rem;">¡Grazie!</p>
+                    <p class="instruction-text">Hemos recibido tu respuesta.</p>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <a href="https://www.instagram.com/madebysliver/" target="_blank">made by sliver</a>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
