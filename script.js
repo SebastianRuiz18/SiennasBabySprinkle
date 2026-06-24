@@ -1,7 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
     
     // CONFIGURACIÓN DEL COUNTDOWN
-    // Fecha: 2 de Agosto, 2026 a las 10:00 AM PST (UTC-7)
     const targetDate = new Date("2026-08-02T10:00:00-07:00").getTime();
 
     const countdownFunction = setInterval(() => {
@@ -24,11 +23,14 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }, 1000);
 
-    // RSVP TEMPORAL (Simulación limpia)
+    // RSVP INTEGRADO CON GOOGLE SHEETS
     const rsvpForm = document.getElementById('rsvp-form');
     const btnConfirm = document.getElementById('btn-confirm');
     const rsvpInstruction = document.getElementById('rsvp-instruction');
     const rsvpSuccess = document.getElementById('rsvp-success');
+
+    // Pega tu URL de Google Apps Script dentro de las comillas
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzOwk3zG_RpvqZ7njaUwqAfXZip5SwYLHTbPZEqGinpqnywC0MRxLNvrGJ-kpKzsvBEVw/exec";
 
     if (rsvpForm) {
         rsvpForm.addEventListener('submit', function(e) {
@@ -37,23 +39,48 @@ document.addEventListener('DOMContentLoaded', () => {
             const guestName = document.getElementById('guest-name').value;
             const attendance = document.querySelector('input[name="attendance"]:checked').value;
 
+            // Cambiar estado del botón
             btnConfirm.innerText = 'Enviando...';
             btnConfirm.style.pointerEvents = 'none'; 
             btnConfirm.style.opacity = '0.7';
 
-            setTimeout(() => {
+            // Preparar datos
+            const formData = {
+                guestName: guestName,
+                attendance: attendance
+            };
+
+            // Enviar a Google
+            fetch(GOOGLE_SCRIPT_URL, {
+                method: 'POST',
+                mode: 'no-cors', // Evita bloqueos de seguridad del navegador
+                headers: {
+                    'Content-Type': 'text/plain;charset=utf-8' // Crucial para que Google no lo bloquee
+                },
+                body: JSON.stringify(formData)
+            })
+            .then(() => {
+                // Ocultar formulario
                 rsvpForm.style.display = 'none';
                 rsvpInstruction.style.display = 'none';
                 
+                // Mostrar éxito
                 rsvpSuccess.style.display = 'block';
                 rsvpSuccess.style.animation = 'riseIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards';
 
+                // Mensaje personalizado
                 if (attendance === 'yes') {
-                    rsvpSuccess.querySelector('.instruction-text').innerText = `¡Gracias, ${guestName}! Te esperamos para celebrar juntas.`;
+                    rsvpSuccess.querySelector('.instruction-text').innerText = `¡Gracias, ${guestName}! Te esperamos para celebrar.`;
                 } else {
                     rsvpSuccess.querySelector('.instruction-text').innerText = `¡Gracias por avisar, ${guestName}! Te extrañaremos.`;
                 }
-            }, 1500);
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                btnConfirm.innerText = 'Error, reintentar';
+                btnConfirm.style.pointerEvents = 'auto'; 
+                btnConfirm.style.opacity = '1';
+            });
         });
     }
 });

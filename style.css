@@ -40,7 +40,7 @@ body::before {
     content: "";
     position: fixed; inset: 0; z-index: 0;
     /* IMPORTANTE: Cambia el nombre de esta imagen a la de tus rayas amarillas */
-    background-image: url('assets/bg_rayas_yellow.png'); 
+    background-image: url('assets/bg_rayas_yellow.webp'); 
     background-size: cover; background-position: center;
     opacity: 0.25; pointer-events: none;
 }
@@ -446,7 +446,11 @@ footer a:hover { opacity: 1; color: var(--text-main); }
         max-width: 100%;
         padding: 3rem 2.5rem 2.5rem;
     }
-    .main-title { font-size: 3.2rem; padding-top: 0.5rem;}
+    .main-title { 
+        font-size: 2.8rem; /* Un poco más pequeño para que quepa bien */
+        padding-top: 0.5rem;
+        white-space: normal; /* Esto permite que se acomode y se centre perfecto */
+    }
     .sub-title { font-size: 3.5rem;}
     
     .theme-subtitle { font-size: 1rem; }
