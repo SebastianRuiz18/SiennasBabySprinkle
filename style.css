@@ -14,10 +14,10 @@
     --cream:     #F0E0D9;
     --olive:     #a4b085;
     
-    /* Textos en tonos terracota/rosa quemado cálido para no usar negro/azul */
-    --text-main: #b86b6b; 
-    --text-soft: #d08f8f;
-    --bg-light:  #fcfbfa; /* Un crema súper suave de lino */
+    /* Textos en rosa peach/quemado para contrastar bonito con las rayas amarillas */
+    --text-main: #df7a7a; 
+    --text-soft: #eba2a2;
+    --bg-light:  #fdfdfb; 
 }
 
 /* ===== RESET ===== */
@@ -39,7 +39,8 @@ body {
 body::before {
     content: "";
     position: fixed; inset: 0; z-index: 0;
-    background-image: url('assets/bgrosa.webp'); /* Un fondo de rayas o lino súper sutil */
+    /* IMPORTANTE: Cambia el nombre de esta imagen a la de tus rayas amarillas */
+    background-image: url('assets/bg_rayas_yellow.png'); 
     background-size: cover; background-position: center;
     opacity: 0.25; pointer-events: none;
 }
@@ -76,20 +77,10 @@ body::before {
     animation: drift 14s ease-in-out infinite;
     transform-origin: bottom;
 }
-.deco-flor-bottom {
-    right: 15vw; top: 60vh;
-    width: clamp(70px, 12vw, 120px);
-    opacity: 0.88;
-    animation: drift 13s ease-in-out infinite 0.5s;
-}
 
 @keyframes drift {
     0%, 100% { transform: translateY(0px); }
     50%      { transform: translateY(-7px); }
-}
-@keyframes starFloat {
-    0%, 100% { transform: translateY(0) rotate(0deg); }
-    50%      { transform: translateY(-8px) rotate(3deg); }
 }
 
 /* ===== CONTENEDOR ===== */
@@ -104,46 +95,48 @@ body::before {
 }
 
 /* ===== TEXTOS ===== */
-.main-title,
-.sub-title,
 .script-heading {
     font-family: 'Eternal Blossom', cursive;
     font-weight: lighter;
     color: var(--blush);
 }
 
-.hero { margin-bottom: 2.8rem; }
-
-.pre-title {
-    font-family: 'Eternal Blossom', cursive;
-    font-size: 3.5rem;
-    margin-bottom: -0.5rem;
-    color: var(--peach);
+.straight-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: var(--text-main);
+    margin-bottom: 0.5rem;
 }
 
+.hero { margin-bottom: 2.8rem; }
+
 .main-title {
-    font-size: 3.2rem;
+    font-size: 3.5rem;
     line-height: 1.0;
     white-space: nowrap;
     padding-bottom: 0.5rem;
     padding-top: 1rem;
-    color: var(--text-main);
-}
-
-.sub-title {
-    font-size: 2.2rem;
-    line-height: 1.0;
-    white-space: nowrap;
     color: var(--blush);
 }
 
 .theme-subtitle {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 1.2rem;
+    font-size: 1.15rem;
+    font-weight: 600;
     letter-spacing: 2px;
     text-transform: uppercase;
-    color: var(--olive);
-    margin-top: 2rem;
+    color: var(--text-main);
+    margin: 1.2rem 0;
+    line-height: 1.5;
+}
+
+.sub-title {
+    font-size: 4rem;
+    line-height: 1.0;
+    white-space: nowrap;
+    color: var(--blush);
 }
 
 /* ===== COUNTDOWN ===== */
@@ -156,7 +149,7 @@ body::before {
     color: var(--text-soft);
     margin-bottom: 0.8rem;
     text-transform: uppercase;
-    font-family: 'Cormorant Garamond', sans-serif;
+    font-family: 'Cormorant Garamond', serif;
 }
 
 .countdown-container { display: flex; justify-content: center; }
@@ -164,29 +157,27 @@ body::before {
 .countdown-item {
     display: flex; flex-direction: column; align-items: center;
     min-width: 55px; position: relative;
-    font-family: 'Eternal Blossom', cursive;
-}
-
-.countdown-item small{
-    font-family: 'Cormorant Garamond', serif;
 }
 
 .countdown-item:not(:last-child)::after {
     content: ":";
-    position: absolute; right: -4px; top: 0px;
-    font-size: 1.5rem; color: var(--blush); opacity: 0.4;
+    position: absolute; right: -4px; top: -2px;
+    font-size: 1.5rem; color: var(--text-main); opacity: 0.4;
     line-height: 1;
+    font-family: 'Cormorant Garamond', serif;
 }
 
 .countdown-item span {
-    font-size: 1.8rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem;
     line-height: 1;
     color: var(--text-main);
     font-weight: 400;
 }
 
 .countdown-item small {
-    font-size: 0.55rem; font-weight: 600;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.6rem; font-weight: 600;
     letter-spacing: 1px; text-transform: uppercase;
     color: var(--text-soft); margin-top: 5px;
 }
@@ -201,27 +192,25 @@ body::before {
 }
 
 .info-line {
-    font-size: clamp(1.4rem, 4.5vw, 1.8rem);
-    line-height: 1.4;
-    font-family: 'Eternal Blossom', cursive;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.2rem, 4.5vw, 1.5rem);
+    line-height: 1.5;
+    font-weight: 600;
     color: var(--text-main);
+    text-transform: uppercase;
+    letter-spacing: 1px;
 }
 
 .dc {
-    font-family: 'Cormorant Garamond', serif;
-    font-style: italic;
+    text-transform: none;
     font-size: 1.4rem;
+    letter-spacing: 0;
+    font-style: italic;
 }
-
-.info-date { margin-bottom: 0.5rem; font-weight: 600;}
-.info-time { font-size: clamp(1.3rem, 4vw, 1.6rem); margin-bottom: 1rem; opacity: 0.9;}
-.info-place { line-height: 1.2; font-weight: 600;}
 
 /* ===== DRESS CODE PALETTE ===== */
 .section-title {
-    font-size: 2.6rem;
-    margin-bottom: 0.5rem;
-    color: var(--peach);
+    font-size: 2rem;
 }
 
 .color-palette {
@@ -235,7 +224,7 @@ body::before {
     width: 35px;
     height: 35px;
     border-radius: 50%;
-    box-shadow: 0 4px 10px rgba(184, 107, 107, 0.15);
+    box-shadow: 0 4px 10px rgba(223, 122, 122, 0.15);
     border: 1px solid rgba(255,255,255,0.5);
 }
 
@@ -246,17 +235,17 @@ body::before {
     color: var(--text-main);
     text-decoration: none;
     font-weight: 600;
-    font-size: 0.6rem;
+    font-size: 0.65rem;
     letter-spacing: 2px;
     text-transform: uppercase;
-    border: 1px solid rgba(184, 107, 107, 0.3);
+    border: 1px solid var(--text-soft);
     padding: 9px 20px;
     border-radius: 30px;
     transition: all 0.3s;
-    font-family: 'Cormorant Garamond', sans-serif;
-    background-color: rgba(255, 255, 255, 0.4);
+    font-family: 'Cormorant Garamond', serif;
+    background-color: rgba(255, 255, 255, 0.6);
 }
-.btn-ghost:hover { opacity: 1; background: var(--cream); border-color: var(--blush); }
+.btn-ghost:hover { opacity: 1; background: var(--cream); border-color: var(--text-main); }
 
 /* ===== RSVP CONTENEDOR PREMIUM ===== */
 .rsvp-simple {
@@ -267,15 +256,24 @@ body::before {
     padding: 1rem 0;
 }
 
-.rsvp-box .script-heading {
-    font-size: 3rem;
-    line-height: 1;
-    margin-bottom: 0.5rem;
-    color: var(--blush);
+.rsvp-box {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1.5px solid var(--cream);
+    border-radius: 30px;
+    padding: 2.5rem 2rem;
+    width: 100%;
+    max-width: 340px;
+    box-shadow: 0 10px 30px rgba(223, 122, 122, 0.08);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
 .instruction-text {
-    font-size: 1.1rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
     line-height: 1.5;
     color: var(--text-soft);
     margin: 0 auto 10px;
@@ -283,7 +281,6 @@ body::before {
 
 .success-text {
     padding-top: 1.2rem;
-    color: var(--peach);
 }
 
 .custom-form {
@@ -295,7 +292,6 @@ body::before {
     margin-top: 1rem;
 }
 
-/* INPUT COMPLETO ESTILO LUXURY */
 .input-group {
     position: relative;
     width: 100%;
@@ -305,7 +301,7 @@ body::before {
     width: 100%;
     padding: 8px 0;
     border: none;
-    border-bottom: 1.5px solid rgba(184, 107, 107, 0.25);
+    border-bottom: 1.5px solid rgba(223, 122, 122, 0.25);
     background: transparent;
     font-family: 'Cormorant Garamond', serif;
     font-size: 1.3rem;
@@ -316,15 +312,14 @@ body::before {
 }
 
 .form-input::placeholder {
-    color: rgba(184, 107, 107, 0.45);
+    color: rgba(223, 122, 122, 0.45);
     font-style: italic;
 }
 
 .form-input:focus {
-    border-bottom-color: var(--blush);
+    border-bottom-color: var(--text-main);
 }
 
-/* RADIO BUTTONS CUSTOMIZADOS */
 .radio-group {
     display: flex;
     flex-direction: column;
@@ -381,7 +376,7 @@ body::before {
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background: var(--blush); 
+    background: var(--text-main); 
 }
 
 .radio-label input:checked ~ .custom-radio::after {
@@ -389,13 +384,12 @@ body::before {
 }
 
 .radio-label input:checked ~ .custom-radio {
-    border-color: var(--blush);
+    border-color: var(--text-main);
 }
 
-/* BOTÓN DE RSVP */
 .btn-rsvp {
     display: inline-block;
-    background: var(--blush);
+    background: var(--text-main);
     color: #fff;
     border: none;
     padding: 14px 30px;
@@ -406,7 +400,7 @@ body::before {
     text-transform: uppercase;
     cursor: pointer;
     transition: background 0.25s, transform 0.25s, box-shadow 0.25s;
-    box-shadow: 0 4px 15px rgba(249, 153, 153, 0.25);
+    box-shadow: 0 4px 15px rgba(223, 122, 122, 0.25);
     font-family: 'Montserrat', sans-serif;
     margin-top: 5px;
     width: 100%;
@@ -452,13 +446,13 @@ footer a:hover { opacity: 1; color: var(--text-main); }
         max-width: 100%;
         padding: 3rem 2.5rem 2.5rem;
     }
-    .pre-title { font-size: 3.2rem; }
-    .main-title { font-size: 2.8rem; padding-top: 0.5rem;}
-    .sub-title { font-size: 2rem;}
+    .main-title { font-size: 3.2rem; padding-top: 0.5rem;}
+    .sub-title { font-size: 3.5rem;}
+    
+    .theme-subtitle { font-size: 1rem; }
 
     .deco-flor-top       { width: 35vw; right: -5vw; }
     .deco-mono-left      { width: 20vw; left: -2vw; top: 15vh; }
     .deco-limon-scallop  { width: 28vw; right: -5vw; bottom: 10vh; }
-    .deco-spritz-pink    { width: 22vw; left: -15vw; bottom: 0vh; rotate: 20deg; }
-    .deco-flor-bottom    { width: 18vw; right: 5vw; top: 62vh; }    
+    .deco-spritz-pink    { width: 22vw; left: -10vw; bottom: 0vh; rotate: 20deg; }  
 }
